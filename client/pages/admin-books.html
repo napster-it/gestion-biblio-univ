@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gestion des livres</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav></nav>
+  <main>
+    <h1>Gestion des livres</h1>
+    <h2>Ajouter un livre</h2>
+    <form class="card">
+      <label>ISBN <input name="isbn" required maxlength="20"></label>
+      <label>Titre <input name="titre" required maxlength="200"></label>
+      <label>Auteur <input name="auteur" required maxlength="150"></label>
+      <label>Catégorie <input name="categorie" maxlength="80"></label>
+      <label>Exemplaires <input name="total_exemplaires" type="number" required min="0" max="10000" value="1"></label>
+      <button>Enregistrer</button>
+      <button type="button" id="cancel" hidden>Annuler</button>
+    </form>
+    <p id="message" role="alert"></p>
+    <table>
+      <thead><tr><th>Titre</th><th>Auteur</th><th>Exemplaires</th><th>Actions</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </main>
+  <script type="module" src="/js/nav.js"></script>
+  <script type="module" src="/js/adminBooks.js"></script>
+</body>
+</html>

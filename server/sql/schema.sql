@@ -12,3 +12,14 @@ CREATE TABLE IF NOT EXISTS users (
 ) ENGINE=InnoDB;
 
 -- books (Mouad), loans (Karem), reservations (Ismail) : ajoutez vos tables ci-dessous
+
+-- books (Mouad)
+CREATE TABLE IF NOT EXISTS books (
+  id                INT AUTO_INCREMENT PRIMARY KEY,
+  isbn              VARCHAR(20)  NOT NULL UNIQUE,
+  titre             VARCHAR(200) NOT NULL,
+  auteur            VARCHAR(150) NOT NULL,
+  categorie         VARCHAR(80),
+  total_exemplaires INT NOT NULL DEFAULT 1,
+  CHECK (total_exemplaires >= 0)
+) ENGINE=InnoDB;

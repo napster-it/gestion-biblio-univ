@@ -6,7 +6,9 @@ try {
   const nav = document.querySelector('nav');
   const link = (text, href) => Object.assign(document.createElement('a'), { textContent: text, href });
   nav.append(link('Accueil', '/'));
-  // Ajoutez vos liens ici : nav.append(link('Catalogue', '/pages/books.html'));
+  nav.append(link('Catalogue', '/pages/books.html'));
+  if (user.role === 'admin') nav.append(link('Gérer les livres', '/pages/admin-books.html'));
+  // Ajoutez vos liens ici
   const out = Object.assign(document.createElement('button'), { textContent: 'Se déconnecter', onclick: logout });
   nav.append(out);
   const hello = document.querySelector('#hello');

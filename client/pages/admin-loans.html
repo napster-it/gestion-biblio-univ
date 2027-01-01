@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gérer les prêts</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav></nav>
+  <main>
+    <h1>Gérer les prêts</h1>
+    <p id="message" role="alert"></p>
+    <table>
+      <thead><tr><th>Utilisateur</th><th>Livre</th><th>À rendre le</th><th>État</th><th>Pénalité</th><th>Action</th></tr></thead>
+      <tbody id="loans"></tbody>
+    </table>
+  </main>
+  <script type="module" src="/js/nav.js"></script>
+  <script type="module" src="/js/admin-loans.js"></script>
+</body>
+</html>

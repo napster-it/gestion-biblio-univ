@@ -9,6 +9,7 @@ try {
   nav.append(link('Catalogue', '/pages/books.html'));
   if (user.role === 'admin') nav.append(link('Gérer les livres', '/pages/admin-books.html'));
   nav.append(link('Mes prêts', '/pages/loans.html'));
+  if (user.role === 'admin') nav.append(link('Gérer les prêts', '/pages/admin-loans.html'));
   // Ajoutez vos liens ici
   const out = Object.assign(document.createElement('button'), { textContent: 'Se déconnecter', onclick: logout });
   nav.append(out);

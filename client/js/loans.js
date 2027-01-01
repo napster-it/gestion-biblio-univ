@@ -24,3 +24,9 @@ export function borrowButton(bookId) {
 
 // '2027-01-15' -> '15/01/2027'
 export const formatDate = (iso) => iso.split('-').reverse().join('/');
+
+export function penaltyText(loan) {
+  const amount = Number(loan.penalite);
+  if (!amount) return '-';
+  return `${amount} DH (${loan.penalitePayee ? 'payée' : 'impayée'})`;
+}

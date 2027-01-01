@@ -7,6 +7,7 @@ try {
   const link = (text, href) => Object.assign(document.createElement('a'), { textContent: text, href });
   nav.append(link('Accueil', '/'));
   // Ajoutez vos liens ici : nav.append(link('Catalogue', '/pages/books.html'));
+    nav.append(link('Mes prêts', '/pages/loans.html'));
   const out = Object.assign(document.createElement('button'), { textContent: 'Se déconnecter', onclick: logout });
   nav.append(out);
   const hello = document.querySelector('#hello');

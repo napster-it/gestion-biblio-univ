@@ -1,14 +1,13 @@
-CREATE DATABASE IF NOT EXISTS bibliotheque CHARACTER SET utf8mb4;
-USE bibliotheque;
-
--- users (Ilyas)
-CREATE TABLE IF NOT EXISTS users (
+-- loans (Karem) : nécessite la table books, créée avant
+CREATE TABLE IF NOT EXISTS loans (
   id            INT AUTO_INCREMENT PRIMARY KEY,
-  nom           VARCHAR(100) NOT NULL,
-  email         VARCHAR(190) NOT NULL UNIQUE,
-  password_hash CHAR(60)     NOT NULL,
-  role          ENUM('user','admin') NOT NULL DEFAULT 'user',
-  created_at    TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP
+  user_id       INT          NOT NULL,
+  book_id       INT          NOT NULL,
+  date_emprunt  DATE         NOT NULL,
+  date_prevue   DATE         NOT NULL,
+  date_retour   DATE         NULL,
+  penalite      DECIMAL(8,2) NOT NULL DEFAULT 0,
+  penalite_payee BOOLEAN     NOT NULL DEFAULT FALSE,
+  FOREIGN KEY (user_id) REFERENCES users(id),
+  FOREIGN KEY (book_id) REFERENCES books(id)
 ) ENGINE=InnoDB;
-
--- books (Mouad), loans (Karem), reservations (Ismail) : ajoutez vos tables ci-dessous

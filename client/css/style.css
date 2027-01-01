@@ -11,3 +11,5 @@ label { display:block; margin-bottom:1rem; }
 input { display:block; width:100%; padding:.5rem; font:inherit; border:1px solid var(--line); }
 button { padding:.5rem 1rem; font:inherit; color:#fff; background:var(--stamp); border:0; cursor:pointer; }
 #message { color:var(--stamp); }
+table { width:100%; border-collapse:collapse; background:var(--card); }
+th, td { text-align:left; padding:.5rem; border:1px solid var(--line); }

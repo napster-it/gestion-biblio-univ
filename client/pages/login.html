@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connexion</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Connexion</h1>
+    <form>
+      <label>Email <input name="email" type="email" required autocomplete="email"></label>
+      <label>Mot de passe <input name="password" type="password" required autocomplete="current-password"></label>
+      <button>Se connecter</button>
+    </form>
+    <p id="message" role="alert"></p>
+    <p>Pas de compte ? <a href="register.html">Créer un compte</a></p>
+  </main>
+  <script type="module" src="/js/auth.js"></script>
+</body>
+</html>

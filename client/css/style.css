@@ -1,0 +1,13 @@
+:root { --ink:#17332f; --paper:#f3f6f5; --card:#fff; --stamp:#a8322d; --line:#b9ccc7; }
+* { box-sizing: border-box; }
+body { margin:0; font:16px/1.5 system-ui, sans-serif; color:var(--ink); background:var(--paper); }
+h1 { font-family: Georgia, serif; border-bottom:3px double var(--stamp); padding-bottom:.3rem; }
+nav { display:flex; gap:1rem; align-items:center; padding:.8rem 1rem; background:var(--ink); }
+nav a { color:#fff; }
+nav button { margin-left:auto; }
+main { max-width:60rem; margin:2rem auto; padding:0 1rem; }
+.card { max-width:24rem; background:var(--card); border:1px solid var(--line); padding:1.5rem; }
+label { display:block; margin-bottom:1rem; }
+input { display:block; width:100%; padding:.5rem; font:inherit; border:1px solid var(--line); }
+button { padding:.5rem 1rem; font:inherit; color:#fff; background:var(--stamp); border:0; cursor:pointer; }
+#message { color:var(--stamp); }

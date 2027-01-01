@@ -1,1 +1,1 @@
-# Gestion Bibliotheque Universitaire - Groupe 7
+# Gestion Bibliotheque Universitaire

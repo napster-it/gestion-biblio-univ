@@ -8,3 +8,4 @@ loanRoutes.post('/', controller.create);
 loanRoutes.get('/me', controller.mine);
 loanRoutes.get('/', requireRole('admin'), controller.all);
 loanRoutes.put('/:id/return', requireRole('admin'), controller.giveBack);
+loanRoutes.put('/:id/pay', requireRole('admin'), controller.pay);

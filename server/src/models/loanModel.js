@@ -30,13 +30,26 @@ export async function create(conn, userId, bookId, days) {
   return result.insertId;
 }
 
+export async function hasUnpaidPenalty(conn, userId) {
+  const [rows] = await conn.execute('SELECT 1 FROM loans WHERE user_id = ? AND penalite > 0 AND penalite_payee = FALSE LIMIT 1', [userId]);
+  return rows.length > 0;
+}
+
 export async function lockLoan(conn, id) {
-  const [rows] = await conn.execute('SELECT id, book_id, date_retour FROM loans WHERE id = ? FOR UPDATE', [id]);
+  const [rows] = await conn.execute('SELECT id, book_id, date_retour, penalite, penalite_payee FROM loans WHERE id = ? FOR UPDATE', [id]);
   return rows[0];
 }
 
-export async function markReturned(conn, id) {
-  await conn.execute('UPDATE loans SET date_retour = CURDATE() WHERE id = ?', [id]);
+// R3 : jours de retard x tarif, jamais négatif
+export async function markReturned(conn, id, tarif) {
+  await conn.execute(
+    'UPDATE loans SET date_retour = CURDATE(), penalite = GREATEST(DATEDIFF(CURDATE(), date_prevue), 0) * ? WHERE id = ?',
+    [tarif, id]
+  );
+}
+
+export async function markPaid(conn, id) {
+  await conn.execute('UPDATE loans SET penalite_payee = TRUE WHERE id = ?', [id]);
 }
 
 const SELECT = `

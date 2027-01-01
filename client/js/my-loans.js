@@ -1,5 +1,5 @@
 import { api } from './api.js';
-import { formatDate } from './loans.js';
+import { formatDate, penaltyText } from './loans.js';
 
 const rows = document.querySelector('#loans');
 const message = document.querySelector('#message');
@@ -15,6 +15,7 @@ try {
       formatDate(loan.dateEmprunt),
       formatDate(loan.datePrevue),
       loan.dateRetour ? `Rendu le ${formatDate(loan.dateRetour)}` : 'En cours',
+      penaltyText(loan),
     ]) {
       tr.insertCell().textContent = value;
     }

@@ -5,6 +5,7 @@ import { HttpError } from '../utils/httpError.js';
 
 const DUREE_JOURS = 14; // R1
 const MAX_PRETS = 3;    // R2
+const TARIF_RETARD = 5; // R3 : DH par jour de retard
 
 async function transaction(work) {
   const conn = await db.getConnection();
@@ -25,6 +26,8 @@ export async function borrow(userId, bookId) {
   const id = await transaction(async (conn) => {
     // Les deux verrous empêchent de dépasser la limite ou de prendre deux fois le dernier exemplaire
     if (!(await loans.lockUser(conn, userId))) throw new HttpError(401, 'Compte introuvable');
+    if (await loans.hasUnpaidPenalty(conn, userId)) // R4
+      throw new HttpError(409, 'Emprunt bloqué : vous avez une pénalité impayée');
     const book = await loans.lockBook(conn, bookId);
     if (!book) throw new HttpError(404, 'Livre introuvable');
 
@@ -49,8 +52,19 @@ export async function giveBack(loanId) {
     if (!loan) throw new HttpError(404, 'Prêt introuvable');
     if (loan.date_retour) throw new HttpError(409, 'Ce prêt est déjà rendu');
     await loans.lockBook(conn, loan.book_id);
-    await loans.markReturned(conn, loanId);
+    await loans.markReturned(conn, loanId, TARIF_RETARD);
     await reservations.onBookReturned(conn, loan.book_id);
+  });
+  return loans.findById(loanId);
+}
+
+export async function pay(loanId) {
+  await transaction(async (conn) => {
+    const loan = await loans.lockLoan(conn, loanId);
+    if (!loan) throw new HttpError(404, 'Prêt introuvable');
+    if (Number(loan.penalite) <= 0) throw new HttpError(409, 'Aucune pénalité sur ce prêt');
+    if (loan.penalite_payee) throw new HttpError(409, 'Pénalité déjà payée');
+    await loans.markPaid(conn, loanId);
   });
   return loans.findById(loanId);
 }

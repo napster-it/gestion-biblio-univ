@@ -23,3 +23,7 @@ export async function all(req, res) {
 export async function giveBack(req, res) {
   res.json(await service.giveBack(positiveId(req.params.id)));
 }
+
+export async function pay(req, res) {
+  res.json(await service.pay(positiveId(req.params.id)));
+}

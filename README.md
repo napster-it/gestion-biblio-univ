@@ -1,52 +1,35 @@
-# VulnScanner
+# Gestion de Bibliothèque Universitaire
 
-Scanner de vulnérabilités réseau en Python, en ligne de commande ou via une interface web.
-Projet personnel, réalisé pour apprendre.
+Application web de prêts de livres : Node.js, Express, MySQL, HTML/CSS/JS.
 
-## Fonctions
+## Prérequis
 
-- Découverte d'hôtes et scan de ports
-- Détection des services (bannières)
-- Recherche de CVE dans une base SQLite locale
-- Tests SSL/TLS et mots de passe faibles
-- Rapports HTML, PDF et JSON
+Git, Node.js LTS, XAMPP (MySQL).
 
 ## Installation
 
-Python 3.10 ou plus. Commandes pour PowerShell :
+1. `git clone https://github.com/napster-it/gestion-biblio-univ.git`
+2. `cd gestion-biblio-univ` puis `git switch dev`
+3. `cd server` puis `npm install`
+4. Copier `.env.example` en `.env` et remplacer `JWT_SECRET` par une longue chaîne aléatoire
+5. Démarrer MySQL dans XAMPP et exécuter `server/sql/schema.sql`
+6. Créer un admin : `npm run admin -- email motdepasse`
+7. `npm run dev`, puis ouvrir http://localhost:3000/pages/login.html
 
-```powershell
-git clone https://github.com/napster-it/VulnScanner.git
-cd VulnScanner
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-python populate_cve_database.py
-```
+## API d’authentification
 
-## Utilisation
+| Méthode | Route | Accès |
+| --- | --- | --- |
+| POST | `/api/auth/register` | Public |
+| POST | `/api/auth/login` | Public |
+| GET | `/api/auth/me` | Connecté |
 
-En ligne de commande :
+Erreurs : `{ "error": { "code": 401, "message": "..." } }`
 
-```powershell
-python scanner.py scan 127.0.0.1 --ports 80,443
-python scanner.py --help
-```
+## Règles de travail
 
-Interface web, sur http://localhost:5000 :
+Une branche par tâche (`feature/...`), Pull Request vers `dev`, jamais de `git push --force`.
 
-```powershell
-python web/app.py
-```
+## Équipe
 
-## Environnement de test (optionnel)
-
-Le fichier `docker-compose.yml` lance une cible vulnérable (DVWA) pour les essais :
-
-```powershell
-docker compose up -d
-```
-
-## Avertissement
-
-Ne scannez que des machines et des réseaux qui vous appartiennent ou pour lesquels vous avez une autorisation écrite.
+Ilyas (authentification), Mouad (livres), Karem (prêts), Ismail (réservations).

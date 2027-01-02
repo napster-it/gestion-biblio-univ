@@ -1,3 +1,4 @@
+import QRCode from 'qrcode';
 import * as books from '../models/bookModel.js';
 import { HttpError } from '../utils/httpError.js';
 
@@ -30,12 +31,19 @@ function checkId(value) {
 const duplicate = (err) =>
   err.code === 'ER_DUP_ENTRY' ? new HttpError(409, 'Cet ISBN existe déjà') : err;
 
-export const list = () => books.findAll();
+export const list = (q) => books.findAll(text(q).slice(0, 200));
 
 export async function getOne(rawId) {
   const book = await books.findById(checkId(rawId));
   if (!book) throw notFound();
   return book;
+}
+
+// Le QR contient l'adresse de la fiche du livre
+export async function qrCode(rawId, baseUrl) {
+  const book = await getOne(rawId);
+  const url = `${baseUrl}/pages/book.html?id=${book.id}`;
+  return { url, image: await QRCode.toDataURL(url, { width: 220 }) };
 }
 
 export async function create(body) {

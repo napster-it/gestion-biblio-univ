@@ -1,7 +1,19 @@
 import { db } from '../config/db.js';
 
-export async function findAll() {
-  const [rows] = await db.execute('SELECT * FROM books ORDER BY titre');
+// Dans LIKE, % et _ sont des jokers : on les échappe pour les chercher tels quels
+const like = (v) => `%${v.replace(/[\\%_]/g, '\\$&')}%`;
+
+export async function findAll(q) {
+  if (!q) {
+    const [rows] = await db.execute('SELECT * FROM books ORDER BY titre');
+    return rows;
+  }
+  // L'ISBN est enregistré sans tirets ni espaces
+  const isbn = q.replace(/[\s-]/g, '') || q;
+  const [rows] = await db.execute(
+    'SELECT * FROM books WHERE titre LIKE ? OR auteur LIKE ? OR isbn LIKE ? ORDER BY titre',
+    [like(q), like(q), like(isbn)]
+  );
   return rows;
 }
 

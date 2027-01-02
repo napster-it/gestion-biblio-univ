@@ -30,7 +30,7 @@ function checkId(value) {
 const duplicate = (err) =>
   err.code === 'ER_DUP_ENTRY' ? new HttpError(409, 'Cet ISBN existe déjà') : err;
 
-export const list = () => books.findAll();
+export const list = (q) => books.findAll(text(q).slice(0, 200));
 
 export async function getOne(rawId) {
   const book = await books.findById(checkId(rawId));

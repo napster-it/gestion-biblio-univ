@@ -1,7 +1,7 @@
 import * as books from '../services/bookService.js';
 
 export async function list(req, res) {
-  res.json(await books.list());
+  res.json(await books.list(req.query.q));
 }
 
 export async function getOne(req, res) {

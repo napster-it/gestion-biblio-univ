@@ -11,6 +11,11 @@ try {
     document.querySelector(`#${key}`).textContent = book[key] ?? '';
   }
   document.querySelector('#actions').append(borrowButton(book.id));
+
+  const { image } = await api(`/books/${book.id}/qr`);
+  const figure = document.querySelector('#qr');
+  figure.querySelector('img').src = image;
+  figure.hidden = false;
 } catch (err) {
   message.textContent = err.message;
 }

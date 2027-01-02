@@ -8,6 +8,10 @@ export async function getOne(req, res) {
   res.json(await books.getOne(req.params.id));
 }
 
+export async function qr(req, res) {
+  res.json(await books.qrCode(req.params.id, `${req.protocol}://${req.get('host')}`));
+}
+
 export async function create(req, res) {
   res.status(201).json(await books.create(req.body ?? {}));
 }
